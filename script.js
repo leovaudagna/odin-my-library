@@ -4,25 +4,24 @@ const overlay = document.querySelector(".overlay");
 
 const myLibrary = [];
 
-function Book(name, author, year, pages, beenRead) {
-    if (!new.target) {
-        throw Error("You should use the constructor");
+class Book {
+    constructor(name, author, year, pages, beenRead) {
+        this.id = crypto.randomUUID();
+        this.name = name;
+        this.author = author;
+        this.year = year;
+        this.pages = pages;
+        this.beenRead = beenRead;
+    }
+    describeBook() {
+        return `ID: ${this.id} | ${this.name} by ${this.author}, ${this.year} - ${this.pages
+            } pages. ${this.beenRead ? "I have read it" : "I' haven't read it yet"}`;
     }
 
-    this.id = crypto.randomUUID();
-    this.name = name;
-    this.author = author;
-    this.year = year;
-    this.pages = pages;
-    this.beenRead = beenRead;
+    changeReadStatus() {
+        this.beenRead = !beenRead;
+    }
 }
-
-Book.prototype.describeBook = function () {
-    return `ID: ${this.id} | ${this.name} by ${this.author}, ${this.year} - ${this.pages
-        } pages. ${this.beenRead ? "I have read it" : "I' haven't read it yet"}`;
-};
-
-Book.prototype.changeReadStatus = function () { };
 
 //agregar libro
 function addBookToLibrary(name, author, year, pages, beenRead) {
@@ -91,10 +90,8 @@ let addBookButton = document.getElementById("button-add-book");
 let modalAddBook = document.getElementById("modal-add-book");
 
 addBookButton.addEventListener("click", () => {
-    
     modalAddBook.showModal();
     overlay.classList.add("overlay-active");
-
 });
 
 const submitButton = document.getElementById("submit-button");
@@ -111,7 +108,11 @@ function submitClick(event) {
         newBookBeenRead = false;
     }
     if (
-        newBookName == "" || newBookAuthor == "" || newBookYear == "" || newBookPages == "") {
+        newBookName == "" ||
+        newBookAuthor == "" ||
+        newBookYear == "" ||
+        newBookPages == ""
+    ) {
         alert("You should complete all fields");
     } else {
         addBookToLibrary(
