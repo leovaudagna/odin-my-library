@@ -94,39 +94,67 @@ addBookButton.addEventListener("click", () => {
     overlay.classList.add("overlay-active");
 });
 
-const submitButton = document.getElementById("submit-button");
-submitButton.addEventListener("click", submitClick);
+// const submitButton = document.getElementById("submit-button");
+// submitButton.addEventListener("click", submitClick);
 
-function submitClick(event) {
-    event.preventDefault();
-    let newBookName = document.getElementById("name").value;
-    let newBookAuthor = document.getElementById("author").value;
-    let newBookYear = document.getElementById("year").value;
-    let newBookPages = document.getElementById("pages").value;
-    let newBookBeenRead = true;
-    if (document.getElementById("read-no").checked) {
-        newBookBeenRead = false;
-    }
-    if (
-        newBookName == "" ||
-        newBookAuthor == "" ||
-        newBookYear == "" ||
-        newBookPages == ""
-    ) {
-        alert("You should complete all fields");
+let newBookName = document.getElementById("name");    
+let newBookAuthor = document.getElementById("author");    
+let newBookYear = document.getElementById("year");    
+let newBookPages = document.getElementById("pages");
+
+let form = document.getElementById('form-add-book');
+
+function validateRequired(input, message) {
+    if (input.value.trim().length === 0) {
+        input.setCustomValidity(message);
     } else {
-        addBookToLibrary(
-            newBookName,
-            newBookAuthor,
-            newBookYear,
-            newBookPages,
-            newBookBeenRead
-        );
-        loopBooks(myLibrary);
-        addNewBookForm.reset();
-        modalAddBook.requestClose();
+        input.setCustomValidity("");
     }
 }
+
+newBookName.addEventListener("input", () => {
+    validateRequired(newBookName, "The book name must be filled!");
+});
+
+newBookAuthor.addEventListener("input", () => {
+    validateRequired(newBookAuthor, "The book author must be filled!");
+});
+
+newBookYear.addEventListener("input", () => {
+    validateRequired(newBookYear, "The book year must be filled!");
+});
+
+newBookPages.addEventListener("input", () => {
+    validateRequired(newBookPages, "The book pages must be filled!");
+});
+
+ form.addEventListener('submit', (e) => {
+
+    e.preventDefault();
+
+    let newBookBeenRead = !document.getElementById('read-no').checked;
+    validateRequired(newBookName, "The book name must be filled!");
+    validateRequired(newBookAuthor, "The book author must be filled!");
+    validateRequired(newBookYear, "The book year must be filled!");
+    validateRequired(newBookPages, "The book pages must be filled!");
+
+    if(form.checkValidity()){
+        addBookToLibrary(
+            newBookName.value,
+            newBookAuthor.value,
+            newBookYear.value,
+            newBookPages.value,
+            newBookBeenRead
+        );
+
+        loopBooks(myLibrary);
+        form.reset();
+        modalAddBook.close();
+    } else {
+        form.reportValidity();
+    }
+});
+
 
 const closeModal = document.querySelector("#close-button");
 closeModal.addEventListener("click", (e) => {
